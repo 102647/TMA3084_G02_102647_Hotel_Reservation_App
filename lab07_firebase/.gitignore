@@ -47,7 +47,6 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 # Firebase configuration
-lib/firebase_options.dart
 .firebase/
 
 # Environment variables and secrets
