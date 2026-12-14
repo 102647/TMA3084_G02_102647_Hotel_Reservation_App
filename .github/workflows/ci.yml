@@ -21,18 +21,42 @@ jobs:
         with:
           channel: stable
 
-      - name: Install dependencies
+      # Lab 06 - Root Flutter project
+      - name: Install Lab 06 dependencies
         run: flutter pub get
 
-      - name: Analyze project
+      - name: Analyze Lab 06
         run: flutter analyze --no-fatal-infos
 
-      - name: Run tests with coverage
+      - name: Test Lab 06 with coverage
         run: flutter test --coverage
 
-      - name: Upload coverage report
+      # Lab 07 - Firebase and Cloud AI
+      - name: Install Lab 07 dependencies
+        working-directory: lab07_firebase
+        run: flutter pub get
+
+      - name: Analyze Lab 07
+        working-directory: lab07_firebase
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test Lab 07 with coverage
+        working-directory: lab07_firebase
+        run: flutter test --coverage
+
+      # Upload both coverage reports
+      - name: Upload Lab 06 coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-report
+          name: lab06-coverage-report
           path: coverage/lcov.info
+          if-no-files-found: warn
+
+      - name: Upload Lab 07 coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab07-coverage-report
+          path: lab07_firebase/coverage/lcov.info
+          if-no-files-found: warn
