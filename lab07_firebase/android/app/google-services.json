@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "314018627519",
+    "project_id": "green-haven-hotel",
+    "storage_bucket": "green-haven-hotel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:314018627519:android:cadec36bceabc9afc4eb0a",
+        "android_client_info": {
+          "package_name": "com.example.hotel_reservation_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7IYXvhxFNogjcT3X2Pwqauhkk5nK7Rhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:314018627519:android:b793b02e73e558e5c4eb0a",
+        "android_client_info": {
+          "package_name": "my.unimas.lab07_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7IYXvhxFNogjcT3X2Pwqauhkk5nK7Rhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
