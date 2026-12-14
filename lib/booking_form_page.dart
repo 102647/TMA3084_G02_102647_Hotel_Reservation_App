@@ -1,3 +1,4 @@
+import 'map_screen.dart';
 import 'package:flutter/material.dart';
 import 'room_list_page.dart';
 import 'validators.dart';
@@ -84,11 +85,25 @@ class _BookingFormPageState extends State<BookingFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Green Haven Hotel',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
+  title: const Text(
+    'Green Haven Hotel',
+    style: TextStyle(fontWeight: FontWeight.bold),
+  ),
+  actions: [
+    IconButton(
+      tooltip: 'View Hotel Map',
+      icon: const Icon(Icons.map_outlined),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MapScreen(),
+          ),
+        );
+      },
+    ),
+  ],
+),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(

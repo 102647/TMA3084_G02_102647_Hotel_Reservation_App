@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
-import 'booking_form_page.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
+import 'booking_form_page.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const HotelReservationApp());
 }
 
@@ -13,24 +22,19 @@ class HotelReservationApp extends StatelessWidget {
     return MaterialApp(
       title: 'Green Haven Hotel',
       debugShowCheckedModeBanner: false,
-
       theme: ThemeData(
         useMaterial3: true,
-
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF789477),
           brightness: Brightness.light,
         ),
-
         scaffoldBackgroundColor: const Color(0xFFF5F4EA),
-
         appBarTheme: const AppBarTheme(
           backgroundColor: Color(0xFFE5EBDD),
           foregroundColor: Color(0xFF344638),
           centerTitle: true,
           elevation: 0,
         ),
-
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
@@ -52,7 +56,6 @@ class HotelReservationApp extends StatelessWidget {
           ),
         ),
       ),
-
       home: const BookingFormPage(),
     );
   }

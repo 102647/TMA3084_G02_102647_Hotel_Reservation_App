@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hotel_reservation_app/main.dart';
@@ -140,5 +141,51 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Please enter your name'), findsNothing);
+  });
+
+   testWidgets('AC6 - Guest and room preferences can be changed',
+      (WidgetTester tester) async {
+    await openBookingForm(tester);
+
+    // Change number of guests
+    await tester.ensureVisible(find.byKey(const Key('guestSlider')));
+
+    final sliderBefore = tester.widget<Slider>(
+      find.byKey(const Key('guestSlider')),
+    );
+
+    await tester.drag(
+      find.byKey(const Key('guestSlider')),
+      const Offset(100, 0),
+    );
+    await tester.pumpAndSettle();
+
+    final sliderAfter = tester.widget<Slider>(
+      find.byKey(const Key('guestSlider')),
+    );
+
+    expect(sliderAfter.value, isNot(sliderBefore.value));
+
+    // Change room preference
+    await tester.ensureVisible(find.byKey(const Key('roomDropdown')));
+    await tester.tap(find.byKey(const Key('roomDropdown')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Family Room').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Family Room'), findsOneWidget);
+
+    // Toggle breakfast
+    await tester.ensureVisible(find.byKey(const Key('breakfastSwitch')));
+    await tester.tap(find.byKey(const Key('breakfastSwitch')));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<SwitchListTile>(
+        find.byKey(const Key('breakfastSwitch')),
+      ).value,
+      true,
+    );
   });
 }

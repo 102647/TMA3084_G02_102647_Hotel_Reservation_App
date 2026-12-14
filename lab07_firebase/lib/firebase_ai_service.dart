@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:firebase_ai/firebase_ai.dart';
-
 import 'ai_service.dart';
 
 class FirebaseAiService implements AiService {
